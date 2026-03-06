@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Coding Picker",
+  "version": "0.1.0",
+  "description": "Pick DOM elements on live pages and hand them off to coding agents",
+  "action": {
+    "default_popup": "public/popup.html",
+    "default_title": "Coding Picker"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  }
+}

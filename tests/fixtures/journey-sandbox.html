@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCoding Journey Sandbox</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      background: linear-gradient(120deg, #ecfeff, #e2e8f0);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.12);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+      color: #0c4a6e;
+    }
+    p {
+      color: #334155;
+      line-height: 1.55;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-1px);
+    }
+    #primary-action {
+      background: #0284c7;
+      color: white;
+    }
+    #secondary-action {
+      background: #1e293b;
+      color: white;
+    }
+    #dynamic-area {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px dashed #64748b;
+      background: #f8fafc;
+      min-height: 60px;
+    }
+    .dynamic-btn {
+      background: #0f766e;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>사용자 여정 샌드박스</h1>
+    <p>자동화 테스트에서 요소 선택/전달 품질을 검증하기 위한 페이지입니다.</p>
+
+    <div class="row">
+      <button
+        id="primary-action"
+        data-task="save-profile"
+        data-testid="primary-action"
+        aria-label="저장하기"
+      >저장하기</button>
+
+      <button
+        id="secondary-action"
+        data-task="cancel-profile"
+        data-testid="secondary-action"
+        aria-label="취소하기"
+      >취소</button>
+    </div>
+
+    <div id="dynamic-area" data-testid="dynamic-area">동적 요소 로딩 대기...</div>
+  </main>
+
+  <script>
+    setTimeout(() => {
+      const dynamicArea = document.getElementById('dynamic-area');
+      dynamicArea.innerHTML = `
+        <button class="dynamic-btn" data-task="dynamic-open" data-testid="dynamic-action">
+          동적 버튼
+        </button>
+      `;
+    }, 450);
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "coding-picker",
+  "version": "0.1.0",
+  "description": "Coding Picker extension for DOM handoff to coding agents",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:journey": "playwright test tests/e2e/vc-handoff.spec.js",
+    "test:e2e:journey:sandbox": "VC_ALLOW_LAUNCH_SKIP=1 playwright test tests/e2e/vc-handoff.spec.js",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}
